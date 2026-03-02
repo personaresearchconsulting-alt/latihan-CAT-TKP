@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Persona Research & Consulting - Paket 30 Soal Eksklusif</title>
+    <style>
+        :root {
+            --midnight: #0a192f;
+            --gold: #c5a059;
+            --ivory: #fdfcf9;
+            --white: #ffffff;
+            --border: #e2e8f0;
+            --text-main: #0f172a;
+        }
+
+        * { box-sizing: border-box; transition: all 0.2s ease; -webkit-user-select: none; user-select: none; }
+        body { background-color: var(--ivory); color: var(--text-main); font-family: 'Inter', sans-serif; margin: 0; line-height: 1.6; }
+
+        .auth-wrapper { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 20px; background: radial-gradient(circle, #112240 0%, #0a192f 100%); }
+        .auth-card { background: var(--white); padding: 40px; border-radius: 16px; text-align: center; width: 100%; max-width: 450px; border-top: 10px solid var(--gold); box-shadow: 0 20px 40px rgba(0,0,0,0.5); }
+        .brand-full { font-size: 20px; font-weight: 800; color: var(--midnight); text-transform: uppercase; letter-spacing: 1px; }
+        .brand-sub { font-size: 11px; letter-spacing: 3px; color: var(--gold); margin-bottom: 30px; font-weight: 600; }
+        input { width: 100%; padding: 15px; margin-bottom: 15px; border: 1.5px solid var(--border); border-radius: 8px; font-size: 16px; outline: none; -webkit-user-select: text; user-select: text; }
+        .btn-gold { width: 100%; padding: 16px; background: var(--gold); color: white; border: none; border-radius: 8px; font-weight: bold; cursor: pointer; text-transform: uppercase; letter-spacing: 2px; }
+
+        header { background: var(--midnight); padding: 15px 25px; border-bottom: 3px solid var(--gold); display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 100; color: white; }
+        
+        .container { max-width: 1200px; margin: 25px auto; display: flex; flex-wrap: wrap; gap: 20px; padding: 0 15px; }
+        .quiz-box { flex: 1; min-width: 320px; background: var(--white); padding: 35px; border-radius: 12px; border: 1px solid var(--border); box-shadow: 0 5px 15px rgba(0,0,0,0.05); }
+        .q-label { color: var(--gold); font-size: 11px; font-weight: 800; margin-bottom: 20px; letter-spacing: 2px; }
+        .q-text { font-size: 18px; font-weight: 600; margin-bottom: 30px; color: var(--midnight); text-align: justify; }
+
+        .option { padding: 18px 20px; border: 1.5px solid var(--border); margin-bottom: 12px; border-radius: 10px; cursor: pointer; display: flex; align-items: flex-start; font-size: 15px; }
+        .opt-label { width: 30px; height: 30px; background: #f1f5f9; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin-right: 15px; flex-shrink: 0; font-weight: 800; border: 1px solid var(--border); color: var(--midnight); }
+        .option.active { background: var(--midnight); color: var(--gold); border-color: var(--gold); }
+
+        .sidebar { width: 100%; max-width: 320px; }
+        .nav-panel { background: var(--white); padding: 25px; border-radius: 12px; border: 1px solid var(--border); position: sticky; top: 100px; }
+        .grid-nav { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
+        .dot { height: 40px; display: flex; align-items: center; justify-content: center; border: 1px solid var(--border); font-size: 12px; cursor: pointer; border-radius: 8px; font-weight: 700; }
+        .dot.current { border: 2px solid var(--gold); color: var(--gold); }
+        .dot.filled { background: var(--midnight); color: white; border: none; }
+
+        #page-res { display: none; background: var(--white); max-width: 950px; margin: 30px auto; padding: 40px; border-radius: 20px; border: 1px solid var(--border); }
+        .pembahasan-card { background: #fff; padding: 25px; margin-bottom: 20px; border-radius: 12px; border: 1px solid var(--border); border-left: 6px solid var(--gold); text-align: justify; }
+        .best-ans { background: #f0fdf4; border: 1px solid #bbf7d0; padding: 12px; border-radius: 8px; color: #166534; font-size: 14px; margin-top: 10px; font-weight: 600; }
+
+        @media (max-width: 768px) { .container { flex-direction: column; } .sidebar { max-width: 100%; } }
+    </style>
+</head>
+<body oncontextmenu="return false;">
+
+<div id="view-auth" class="auth-wrapper">
+    <div class="auth-card">
+        <div class="brand-full">Persona Research</div>
+        <div class="brand-sub">30 SOAL TKP INTERAKTIF</div>
+        <input type="text" id="userName" placeholder="NAMA LENGKAP ANDA">
+        <button class="btn-gold" onclick="startTest()">MULAI UJIAN</button>
+    </div>
+</div>
+
+<div id="view-test" style="display:none;">
+    <header>
+        <div style="font-weight:800">Ujian Mandiri TKP</div>
+        <div id="timer" style="font-size: 24px; font-weight: 800; color: var(--gold);">45:00</div>
+    </header>
+    <div class="container">
+        <div class="quiz-box">
+            <div id="q-label" class="q-label"></div>
+            <div id="q-body" class="q-text"></div>
+            <div id="q-options"></div>
+        </div>
+        <div class="sidebar">
+            <div class="nav-panel">
+                <p style="font-size: 11px; font-weight: 800; margin-bottom: 15px;">NAVIGASI SOAL</p>
+                <div id="nav-dots" class="grid-nav"></div>
+                <button class="btn-gold" style="margin-top:25px; background:var(--midnight)" onclick="finalize()">SELESAI</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="page-res" class="container">
+    <div style="text-align:center; width:100%; padding:20px; background:#f8fafc; border-radius:15px; margin-bottom:30px">
+        <h2 id="res-name"></h2>
+        <h1 style="font-size:70px; margin:10px 0" id="final-score">0</h1>
+        <p>TOTAL SKOR TKP (MAKSIMAL 150)</p>
+    </div>
+    <div id="discussion-list" style="width:100%"></div>
+</div>
+
+<script>
+    let currentIdx = 0, userSelections = {}, questions = [];
+    const labels = ['A', 'B', 'C', 'D', 'E'];
+
+    const fullData = [
+        {
+            q: "Anda adalah seorang petugas layanan publik. Suatu hari, sistem antrean elektronik mengalami kerusakan total sehingga warga mulai berdesakan dan suasana menjadi ricuh. Tindakan Anda adalah...",
+            opts: [
+                {t: "Segera berinisiatif membagikan nomor antrean manual dan menjelaskan situasi dengan tenang agar warga kembali tertib.", s: 5},
+                {t: "Melaporkan kejadian kepada pimpinan dan meminta bantuan personel keamanan untuk menertibkan warga yang mulai ricuh.", s: 4},
+                {t: "Tetap melayani warga yang berada di depan meja layanan satu per satu semampu Anda hingga bantuan datang memperbaiki sistem.", s: 3},
+                {t: "Mencoba memperbaiki sendiri sistem antrean elektronik tersebut agar masalah utama segera teratasi tanpa menunggu teknisi.", s: 2},
+                {t: "Berhenti melayani sejenak dan menunggu instruksi pimpinan mengenai bagaimana prosedur layanan jika sistem sedang rusak.", s: 1}
+            ], r: "Pilar Prososial & Adaptasi: Mengutamakan ketenangan warga dan solusi cepat di lapangan."
+        },
+        {
+            q: "Seorang rekan kerja yang sedang memiliki masalah pribadi yang sangat berat seringkali melakukan kesalahan dalam menginput data penting tim. Hal ini membuat Anda harus bekerja ekstra. Sikap Anda...",
+            opts: [
+                {t: "Mengajak rekan tersebut berdiskusi empat mata untuk memberi dukungan moral sekaligus menawarkan bantuan untuk mengecek datanya sementara waktu.", s: 5},
+                {t: "Membantu memperbaiki kesalahan datanya secara diam-diam tanpa memberitahunya agar ia tidak merasa semakin terbebani atau stres.", s: 4},
+                {t: "Mengingatkan rekan tersebut dengan sopan agar ia lebih fokus saat bekerja karena kesalahan tersebut berdampak pada kinerja seluruh tim.", s: 3},
+                {t: "Melaporkan kondisi penurunan kinerja rekan tersebut kepada atasan agar pimpinan bisa memberikan solusi atau cuti sementara bagi yang bersangkutan.", s: 2},
+                {t: "Tetap mengerjakan bagian Anda sendiri dan membiarkannya menanggung risiko atas kesalahan input data yang ia lakukan sendiri.", s: 1}
+            ], r: "Pilar Prososial: Menunjukkan empati tanpa mengabaikan kualitas hasil kerja tim."
+        },
+        {
+            q: "Anda diminta pimpinan untuk melakukan perjalanan dinas ke daerah yang sangat terpencil dengan fasilitas yang sangat minim selama satu bulan penuh. Respon Anda...",
+            opts: [
+                {t: "Menerima tugas tersebut dengan semangat dan segera mempelajari budaya serta kondisi medan di sana agar bisa beradaptasi dengan cepat.", s: 5},
+                {t: "Menerima tugas tersebut sebagai tanggung jawab kedinasan dan berusaha menjalankan amanah pimpinan sebaik mungkin di lapangan.", s: 4},
+                {t: "Menyampaikan kesiapan berangkat namun meminta pimpinan mempertimbangkan penambahan perlengkapan standar untuk menunjang kerja di sana.", s: 3},
+                {t: "Bertanya kepada rekan kerja lain apakah ada yang bersedia menggantikan posisi Anda jika mereka lebih terbiasa dengan medan yang sulit.", s: 2},
+                {t: "Mengusulkan kepada pimpinan agar perjalanan dinas tersebut dipersingkat waktunya mengingat keterbatasan fasilitas pendukung di sana.", s: 1}
+            ], r: "Pilar Penyesuaian Diri: Menunjukkan loyalitas dan kesiapan menghadapi tantangan baru."
+        },
+        {
+            q: "Dalam rapat evaluasi tahunan, ide besar yang Anda susun selama berbulan-bulan ditolak mentah-mentah oleh atasan karena dianggap berisiko tinggi secara anggaran. Sikap Anda...",
+            opts: [
+                {t: "Menerima keputusan tersebut dengan lapang dada dan mencoba menyusun kembali proposal yang lebih efisien dari sisi anggaran.", s: 5},
+                {t: "Meminta waktu untuk menjelaskan kembali poin-poin efisiensi jangka panjang dari ide tersebut agar pimpinan memiliki sudut pandang lain.", s: 4},
+                {t: "Mendengarkan semua kritik pimpinan dan mencatat poin-poin keberatannya sebagai bahan perbaikan di masa yang akan datang.", s: 3},
+                {t: "Merasa kecewa namun tetap berusaha mengikuti arahan pimpinan mengenai program kerja apa yang harus dijalankan saat ini.", s: 2},
+                {t: "Memutuskan untuk tidak lagi memberikan ide-ide kreatif karena merasa usaha keras Anda tidak dihargai secara layak oleh pimpinan.", s: 1}
+            ], r: "Pilar Kepercayaan Diri & Pengendalian Diri: Menghadapi penolakan dengan sikap konstruktif."
+        },
+        {
+            q: "Anda menemukan bahwa ada salah satu oknum di kantor yang sering menggunakan fasilitas kantor (mobil dinas) untuk kepentingan pribadi di luar jam kerja. Apa yang akan Anda lakukan?",
+            opts: [
+                {t: "Melaporkan temuan tersebut melalui sistem pengaduan internal (whistleblowing) secara anonim namun disertai bukti yang akurat.", s: 5},
+                {t: "Mengingatkan oknum tersebut secara langsung mengenai aturan penggunaan kendaraan dinas dan risiko sanksi yang bisa ia terima.", s: 4},
+                {t: "Membicarakan hal ini dengan rekan kerja lain yang Anda percayai untuk mencari tahu apakah hal tersebut sudah menjadi kebiasaan umum.", s: 3},
+                {t: "Mendiamkan hal tersebut karena Anda merasa bukan wewenang Anda untuk mengatur perilaku rekan kerja yang kedudukannya setara.", s: 2},
+                {t: "Mengabaikannya selama hal tersebut tidak mengganggu jadwal Anda saat memerlukan kendaraan dinas untuk urusan pekerjaan.", s: 1}
+            ], r: "Pilar Pengendalian Diri & Integritas: Berani bertindak atas pelanggaran aturan kantor."
+        },
+        {
+            q: "Anda baru saja dipindahkan ke divisi yang cara kerjanya sangat berbeda dengan divisi lama Anda. Rekan-rekan baru Anda cenderung bekerja dengan ritme yang sangat cepat dan tertutup. Sikap Anda...",
+            opts: [
+                {t: "Berusaha menyesuaikan ritme kerja Anda dengan cepat dan proaktif menyapa serta bertanya mengenai budaya kerja di divisi tersebut.", s: 5},
+                {t: "Mengamati cara kerja mereka selama seminggu pertama dan mencoba mempraktekkannya agar Anda tidak dianggap sebagai penghambat tim.", s: 4},
+                {t: "Meminta waktu kepada pimpinan divisi untuk diberikan orientasi khusus mengenai tugas-tugas dan ekspektasi kinerja di tempat baru tersebut.", s: 3},
+                {t: "Tetap bekerja dengan ritme lama Anda sambil menunggu rekan-rekan baru tersebut membuka diri dan mengajak Anda bekerja sama.", s: 2},
+                {t: "Mengeluhkan perbedaan ritme kerja tersebut kepada rekan lama Anda karena merasa tidak nyaman dengan lingkungan yang sekarang.", s: 1}
+            ], r: "Pilar Penyesuaian Diri: Adaptabilitas tinggi pada lingkungan yang asing."
+        },
+        {
+            q: "Seorang warga yang ingin mengurus perizinan marah-marah di depan loket Anda karena ia merasa dipersulit, padahal berkas yang ia bawa memang belum lengkap sesuai aturan. Sikap Anda...",
+            opts: [
+                {t: "Tetap tenang, mendengarkan keluhannya, dan menunjukkan daftar persyaratan secara tertulis serta membantu menjelaskan cara melengkapinya.", s: 5},
+                {t: "Meminta maaf atas ketidaknyamanan tersebut dan menyarankan warga tersebut untuk berbicara dengan pimpinan jika masih tidak puas.", s: 4},
+                {t: "Menjelaskan dengan suara yang tegas dan jelas bahwa tanpa berkas yang lengkap, proses perizinan secara sistem tidak bisa dilanjutkan.", s: 3},
+                {t: "Memanggil petugas keamanan untuk mengawal warga tersebut keluar dari area loket agar tidak mengganggu ketertiban antrean warga lain.", s: 2},
+                {t: "Mencoba membantu memprosesnya sebisa Anda meskipun tahu berkasnya tidak lengkap agar warga tersebut berhenti marah-marah.", s: 1}
+            ], r: "Pilar Pengendalian Diri & Pelayanan: Menghadapi tekanan emosi publik dengan profesionalisme."
+        },
+        {
+            q: "Anda sedang sibuk menyelesaikan laporan yang harus dikirim satu jam lagi. Tiba-tiba seorang rekan kerja datang meminta bantuan mendesak untuk mengoperasikan alat yang hanya Anda yang paham cara pakainya. Tindakan Anda...",
+            opts: [
+                {t: "Meluangkan waktu 5-10 menit untuk membantu dan mengajarkannya secara singkat, lalu kembali fokus menyelesaikan laporan Anda dengan cepat.", s: 5},
+                {t: "Menyelesaikan laporan Anda terlebih dahulu hingga selesai, baru kemudian mendatangi meja rekan tersebut untuk membantunya.", s: 4},
+                {t: "Meminta rekan tersebut untuk menunggu sebentar dan menawarkan untuk membimbingnya melalui pesan singkat atau telepon sambil Anda mengetik.", s: 3},
+                {t: "Meminta maaf karena tidak bisa membantu saat ini mengingat tenggat waktu laporan Anda sudah sangat mepet dan tidak bisa ditunda.", s: 2},
+                {t: "Menyuruh rekan tersebut untuk mencari tutorial di internet atau bertanya pada bagian teknisi agar tidak mengganggu pekerjaan Anda.", s: 1}
+            ], r: "Pilar Prososial & Efisiensi: Membantu sesama tanpa mengorbankan tanggung jawab utama."
+        },
+        {
+            q: "Instansi Anda melakukan kebijakan pemotongan anggaran operasional yang berdampak pada penghapusan uang lembur, namun beban kerja justru sedang meningkat. Respon Anda adalah...",
+            opts: [
+                {t: "Tetap bekerja secara maksimal dengan melakukan manajemen waktu yang lebih ketat agar semua tugas selesai tepat waktu tanpa harus lembur.", s: 5},
+                {t: "Menerima kebijakan tersebut sebagai bagian dari dinamika organisasi dan tetap berkomitmen menyelesaikan tugas meski tanpa uang lembur.", s: 4},
+                {t: "Mengusulkan kepada rekan-rekan untuk tetap bekerja secara profesional namun meminta pimpinan mengevaluasi kembali beban kerja yang ada.", s: 3},
+                {t: "Menurunkan sedikit ritme kerja Anda sesuai dengan kompensasi yang diterima agar kesehatan dan motivasi Anda tetap terjaga secara stabil.", s: 2},
+                {t: "Memilih untuk hanya mengerjakan tugas-tugas yang paling penting saja dan mengabaikan tugas tambahan lainnya sebagai bentuk protes.", s: 1}
+            ], r: "Pilar Penyesuaian Diri: Menunjukkan integritas kerja meski dalam kondisi yang kurang menguntungkan."
+        },
+        {
+            q: "Anda ditunjuk menjadi ketua panitia sebuah acara besar. Di tengah persiapan, anggota tim Anda saling berselisih paham mengenai konsep acara sehingga persiapan terhenti. Tindakan Anda...",
+            opts: [
+                {t: "Mengadakan pertemuan mendadak untuk mendengarkan kedua belah pihak dan mengambil keputusan tengah yang mengakomodasi kepentingan tujuan utama acara.", s: 5},
+                {t: "Mengambil alih keputusan secara tegas sesuai dengan visi awal Anda agar tidak ada lagi perdebatan yang membuang-buang waktu persiapan.", s: 4},
+                {t: "Meminta pendapat senior atau atasan mengenai konsep mana yang lebih baik untuk digunakan agar tidak ada anggota yang merasa dianaktirikan.", s: 3},
+                {t: "Membiarkan mereka menyelesaikan perselisihan tersebut sendiri terlebih dahulu sebelum Anda melanjutkan kembali pembagian tugas panitia.", s: 2},
+                {t: "Mengganti anggota tim yang paling vokal memicu perselisihan agar tim kembali kondusif dan pengerjaan acara bisa segera dilanjutkan.", s: 1}
+            ], r: "Pilar Kepercayaan Diri & Kepemimpinan: Mengelola konflik dalam tim dengan bijaksana."
+        },
+        {
+            q: "Anda menemukan sebuah dompet berisi uang tunai dalam jumlah banyak di toilet kantor. Tidak ada identitas di dalamnya, namun Anda tahu tadi ada tamu pejabat penting yang masuk ke sana. Tindakan Anda...",
+            opts: [
+                {t: "Segera menyerahkan dompet tersebut ke bagian resepsionis atau keamanan untuk diumumkan melalui pengeras suara secara resmi.", s: 5},
+                {t: "Membawa dompet tersebut dan segera mencari tamu pejabat tersebut secara langsung untuk memastikan apakah itu miliknya.", s: 4},
+                {t: "Menyimpan dompet tersebut di meja kerja Anda sambil menunggu ada orang yang datang mencari barang hilang ke ruangan Anda.", s: 3},
+                {t: "Membuka isi dompet untuk mencari petunjuk lebih lanjut mengenai siapa pemiliknya sebelum memutuskan untuk menyerahkannya ke atasan.", s: 2},
+                {t: "Memotret dompet tersebut dan membagikannya ke grup percakapan kantor agar siapapun yang merasa kehilangan bisa segera menghubungi Anda.", s: 1}
+            ], r: "Pilar Pengendalian Diri & Integritas: Kejujuran dalam situasi godaan finansial."
+        },
+        {
+            q: "Anda melihat adanya prosedur kerja yang selama ini dijalankan di divisi Anda sangat lambat dan berbelit-belit. Padahal ada cara yang lebih singkat menggunakan teknologi sederhana. Sikap Anda...",
+            opts: [
+                {t: "Menyusun skema prosedur baru dan mempresentasikannya kepada pimpinan sebagai usulan inovasi untuk meningkatkan efisiensi kerja.", s: 5},
+                {t: "Mencoba menerapkan cara singkat tersebut pada pekerjaan Anda sendiri terlebih dahulu untuk membuktikan bahwa cara itu efektif.", s: 4},
+                {t: "Membicarakan ide tersebut dengan rekan kerja satu divisi untuk mendapatkan dukungan sebelum menyampaikannya kepada pimpinan.", s: 3},
+                {t: "Tetap mengikuti prosedur lama yang sudah ada agar tidak dianggap melangkahi wewenang atau merasa paling pintar di depan senior.", s: 2},
+                {t: "Mengabaikannya karena Anda merasa perubahan prosedur adalah tugas bagian pengembangan organisasi, bukan tugas rutin Anda.", s: 1}
+            ], r: "Pilar Kepercayaan Diri & Kreativitas: Proaktif memberikan solusi bagi kemajuan instansi."
+        },
+        {
+            q: "Seorang teman baik Anda meminta bantuan untuk 'menitipkan' berkas pendaftaran saudaranya agar bisa langsung diproses tanpa melalui antrean panjang yang seharusnya. Tindakan Anda adalah...",
+            opts: [
+                {t: "Menolak permintaan tersebut dengan sopan namun tegas, menjelaskan bahwa semua orang harus mengikuti prosedur antrean yang adil.", s: 5},
+                {t: "Menyarankan teman tersebut untuk datang lebih pagi agar mendapatkan antrean paling depan sehingga prosesnya bisa lebih cepat.", s: 4},
+                {t: "Menjelaskan bahwa saat ini pengawasan sedang sangat ketat sehingga Anda tidak berani mengambil risiko untuk melanggar prosedur yang ada.", s: 3},
+                {t: "Menerima berkas tersebut tetapi tetap memprosesnya sesuai nomor urut antrean yang sebenarnya agar Anda tidak merasa bersalah.", s: 2},
+                {t: "Membantunya sekali ini saja dengan alasan menjaga hubungan pertemanan, namun mengingatkan agar tidak mengulanginya di masa depan.", s: 1}
+            ], r: "Pilar Pengendalian Diri & Integritas: Menolak praktik nepotisme dan menjaga keadilan layanan."
+        },
+        {
+            q: "Anda sedang mengikuti pelatihan wajib yang sangat membosankan materi dan penyampaiannya. Di saat yang sama, Anda memiliki tumpukan pekerjaan di kantor. Apa yang Anda lakukan?",
+            opts: [
+                {t: "Tetap fokus menyimak pelatihan karena itu adalah kewajiban dinas, dan mencatat poin penting sebagai bentuk tanggung jawab tugas.", s: 5},
+                {t: "Mengerjakan sedikit pekerjaan kantor melalui laptop secara diam-diam saat instruktur pelatihan sedang memberikan sesi istirahat atau diskusi.", s: 4},
+                {t: "Mencoba duduk di barisan depan agar terpaksa harus memperhatikan materi pelatihan dan tidak tergoda untuk mengerjakan hal lain.", s: 3},
+                {t: "Izin keluar ruangan sesering mungkin dengan alasan ke toilet padahal sebenarnya Anda menelepon rekan kantor untuk memantau pekerjaan.", s: 2},
+                {t: "Memilih untuk pulang lebih awal dari sesi pelatihan karena menganggap pekerjaan di kantor jauh lebih mendesak dan nyata hasilnya.", s: 1}
+            ], r: "Pilar Penyesuaian Diri & Disiplin: Menghargai setiap tugas kedinasan yang diberikan meskipun kurang menarik."
+        },
+        {
+            q: "Pimpinan memberikan kritik yang sangat pedas atas hasil presentasi Anda di depan seluruh staf. Anda merasa kritik tersebut tidak sepenuhnya benar. Bagaimana respon Anda?",
+            opts: [
+                {t: "Mendengarkan dengan tenang hingga pimpinan selesai bicara, lalu meminta izin untuk memberikan klarifikasi berbasis data secara sopan.", s: 5},
+                {t: "Menerima kritik tersebut sebagai bahan evaluasi diri dan berjanji akan memperbaiki presentasi tersebut di lain kesempatan yang ada.", s: 4},
+                {t: "Menahan diri agar tidak emosi saat dikritik dan memilih untuk mendiskusikan keberatan Anda secara pribadi di ruang kerja pimpinan nanti.", s: 3},
+                {t: "Meminta rekan kerja lain yang ikut menyusun presentasi tersebut untuk memberikan pembelaan agar pimpinan tidak hanya menyalahkan Anda.", s: 2},
+                {t: "Menunjukkan ekspresi tidak setuju secara terang-terangan di depan audiens agar pimpinan tahu bahwa Anda merasa diperlakukan tidak adil.", s: 1}
+            ], r: "Pilar Pengendalian Diri & Kedewasaan: Mengelola emosi saat menghadapi kritik di ruang publik."
+        },
+        {
+            q: "Dalam sebuah proyek tim, salah satu anggota yang sangat senior seringkali meremehkan pendapat Anda karena menganggap Anda masih kurang pengalaman. Sikap Anda adalah...",
+            opts: [
+                {t: "Tetap konsisten memberikan ide-ide yang berkualitas dan membuktikannya melalui hasil kerja yang nyata agar ia mulai menghargai Anda.", s: 5},
+                {t: "Mengajak senior tersebut berdiskusi santai di luar jam kerja untuk membangun kedekatan emosional agar komunikasi kerja menjadi lebih baik.", s: 4},
+                {t: "Mendengarkan semua masukannya dengan hormat tanpa harus selalu menyetujuinya, sembari terus belajar meningkatkan kompetensi diri Anda.", s: 3},
+                {t: "Melaporkan sikap senior tersebut kepada ketua tim atau pimpinan karena merasa perkembangan karir Anda bisa terhambat oleh sikapnya.", s: 2},
+                {t: "Memilih untuk diam saja dan mengikuti apapun kemauan senior tersebut daripada harus terlibat konflik yang melelahkan setiap hari.", s: 1}
+            ], r: "Pilar Kepercayaan Diri: Menghadapi dominasi senior dengan pembuktian kinerja."
+        },
+        {
+            q: "Instansi Anda berpindah kantor ke gedung yang baru. Di gedung baru ini, Anda tidak lagi memiliki ruang kerja pribadi melainkan konsep 'open office' yang bising. Tindakan Anda adalah...",
+            opts: [
+                {t: "Segera mencari strategi kerja baru seperti menggunakan headphone atau mengatur jadwal fokus agar tetap produktif di lingkungan baru.", s: 5},
+                {t: "Mengusulkan kepada bagian sarana prasarana untuk memberikan sekat pembatas minimal agar privasi dan konsentrasi kerja tetap terjaga.", s: 4},
+                {t: "Menerima kondisi tersebut dengan positif dan berusaha lebih akrab dengan rekan kerja lain yang kini duduk lebih dekat dengan Anda.", s: 3},
+                {t: "Sering bekerja di luar ruangan atau di kantin kantor untuk mencari ketenangan yang tidak Anda dapatkan di meja kerja yang baru.", s: 2},
+                {t: "Mengeluhkan kondisi bising tersebut kepada pimpinan dan meminta izin untuk tetap bekerja di kantor lama jika masih memungkinkan.", s: 1}
+            ], r: "Pilar Penyesuaian Diri: Kemampuan beradaptasi dengan perubahan lingkungan fisik kantor."
+        },
+        {
+            q: "Anda melihat seorang rekan kerja memasukkan beberapa perlengkapan kantor (seperti kertas dan tinta) ke dalam tas pribadinya untuk dibawa pulang. Sikap Anda...",
+            opts: [
+                {t: "Menegurnya secara langsung dengan cara yang baik dan mengingatkan bahwa barang tersebut adalah aset negara yang tidak boleh dibawa pulang.", s: 5},
+                {t: "Melaporkan kejadian tersebut kepada bagian logistik atau atasan agar ada pengawasan yang lebih ketat terhadap aset-aset kantor.", s: 4},
+                {t: "Menanyakan kepadanya dengan nada bercanda apakah ia memerlukan barang tersebut untuk pekerjaan mendesak di rumah atau bukan.", s: 3},
+                {t: "Pura-pura tidak melihat kejadian tersebut agar hubungan baik Anda dengan rekan kerja tersebut tidak menjadi rusak atau canggung.", s: 2},
+                {t: "Mengikuti tindakannya dengan ikut mengambil sedikit perlengkapan kantor untuk keperluan Anda sendiri karena merasa orang lain juga melakukannya.", s: 1}
+            ], r: "Pilar Pengendalian Diri & Integritas: Menjaga aset organisasi dari tindakan penyalahgunaan."
+        },
+        {
+            q: "Anda baru saja menyelesaikan tugas berat. Tiba-tiba pimpinan memberikan tugas tambahan yang harus selesai malam ini juga karena akan dibawa rapat besok pagi. Padahal Anda sudah sangat lelah. Respon Anda...",
+            opts: [
+                {t: "Menyanggupi tugas tersebut dengan penuh tanggung jawab dan berupaya menyelesaikannya sebaik mungkin meskipun harus lembur.", s: 5},
+                {t: "Meminta bantuan rekan kerja lain untuk membagi tugas tersebut agar pengerjaannya bisa lebih cepat dan kualitasnya tetap terjaga.", s: 4},
+                {t: "Menerima tugas tersebut namun menyampaikan bahwa hasilnya mungkin tidak akan maksimal karena kondisi fisik Anda yang sudah lelah.", s: 3},
+                {t: "Meminta pimpinan untuk menunda tugas tersebut besok pagi buta agar Anda bisa beristirahat terlebih dahulu malam ini agar pikiran segar.", s: 2},
+                {t: "Menolak tugas tersebut secara halus dengan alasan Anda sudah memiliki agenda pribadi yang tidak bisa dibatalkan malam ini juga.", s: 1}
+            ], r: "Pilar Penyesuaian Diri & Loyalitas: Kesiapan bekerja ekstra dalam situasi mendesak."
+        },
+        {
+            q: "Saat memimpin rapat, ada anggota tim yang terus-menerus memotong pembicaraan Anda dengan nada yang kurang sopan. Apa yang akan Anda lakukan?",
+            opts: [
+                {t: "Tetap tenang, mempersilakannya menyelesaikan bicara sebentar, lalu dengan tegas meminta agar semua peserta menghargai giliran bicara.", s: 5},
+                {t: "Mengingatkan tata tertib rapat sejak awal sesi berikutnya agar kejadian memotong pembicaraan tidak terulang kembali oleh siapapun.", s: 4},
+                {t: "Menghentikan pembicaraan Anda dan membiarkan anggota tersebut bicara sepuasnya sampai ia merasa malu sendiri karena sudah tidak sopan.", s: 3},
+                {t: "Membalas dengan nada yang lebih tinggi agar ia merasa ciut dan tidak lagi berani memotong pembicaraan Anda sebagai pemimpin rapat.", s: 2},
+                {t: "Mengabaikan interupsi tersebut dan terus bicara lebih keras agar suara Anda tetap mendominasi jalannya rapat tim tersebut.", s: 1}
+            ], r: "Pilar Kepercayaan Diri & Pengendalian Diri: Menjaga wibawa pemimpin dengan kepala dingin."
+        },
+        {
+            q: "Anda mendapatkan tawaran dari pihak ketiga (vendor) untuk menikmati fasilitas liburan gratis sebagai tanda terima kasih atas terpilihnya mereka dalam proyek kantor. Sikap Anda...",
+            opts: [
+                {t: "Menolak tawaran tersebut dengan tegas karena hal itu termasuk gratifikasi yang dilarang dan dapat merusak objektivitas kerja Anda.", s: 5},
+                {t: "Melaporkan tawaran tersebut kepada pimpinan atau bagian kepatuhan internal untuk mendapatkan arahan sesuai dengan regulasi kantor.", s: 4},
+                {t: "Mengalihkan tawaran tersebut agar diberikan dalam bentuk diskon harga pada kontrak proyek selanjutnya demi keuntungan instansi.", s: 3},
+                {t: "Menerima tawaran tersebut namun tetap bekerja secara profesional dan objektif tanpa memberikan keistimewaan apapun kepada vendor.", s: 2},
+                {t: "Menerima tawaran liburan tersebut selama tidak ada orang lain di kantor yang mengetahuinya agar tidak menimbulkan kegaduhan.", s: 1}
+            ], r: "Pilar Pengendalian Diri & Anti-Gratifikasi: Ketegasan menolak suap dalam bentuk fasilitas."
+        },
+        {
+            q: "Saat sedang memberikan penyuluhan kepada masyarakat, ada warga yang melontarkan pertanyaan yang sangat teknis dan Anda tidak tahu jawabannya saat itu. Apa yang Anda lakukan?",
+            opts: [
+                {t: "Mengakui secara jujur bahwa Anda belum memiliki data pastinya, mencatat pertanyaan tersebut, dan berjanji akan memberikan jawaban segera.", s: 5},
+                {t: "Mencoba menjawab semampu Anda berdasarkan pengetahuan umum agar warga tetap percaya pada kompetensi Anda sebagai penyuluh.", s: 4},
+                {t: "Melemparkan pertanyaan tersebut kepada rekan tim Anda yang lain dengan harapan mereka mungkin mengetahui jawabannya saat itu.", s: 3},
+                {t: "Mengalihkan pembicaraan ke topik lain yang lebih Anda kuasai agar suasana tetap kondusif dan warga tidak meragukan kapabilitas Anda.", s: 2},
+                {t: "Menyarankan warga tersebut untuk mencari jawabannya sendiri di website resmi instansi karena datanya sudah tersedia lengkap di sana.", s: 1}
+            ], r: "Pilar Kepercayaan Diri & Integritas: Kejujuran intelektual di depan publik."
+        },
+        {
+            q: "Anda melihat sistem pelayanan di instansi lain jauh lebih modern dan efisien dibandingkan sistem di tempat Anda. Padahal instansi Anda memiliki anggaran yang cukup. Tindakan Anda...",
+            opts: [
+                {t: "Membuat perbandingan analisis keunggulan sistem tersebut dan mengusulkan studi banding kepada pimpinan untuk perbaikan layanan.", s: 5},
+                {t: "Mendiskusikan hal tersebut dengan rekan kerja di divisi IT untuk mulai merancang sistem mandiri yang mirip dengan instansi tersebut.", s: 4},
+                {t: "Mengumpulkan testimoni warga mengenai kekurangan layanan saat ini untuk dijadikan dasar pengajuan pembaruan sistem kepada atasan.", s: 3},
+                {t: "Menjalankan sistem yang ada sekarang dengan lebih rajin agar kekurangan teknologi bisa ditutupi oleh performa manusia yang maksimal.", s: 2},
+                {t: "Mengeluh di media sosial mengenai ketertinggalan teknologi di kantor Anda dengan harapan akan ada pihak luar yang memberikan kritik.", s: 1}
+            ], r: "Pilar Kepercayaan Diri & Adaptasi: Berorientasi pada kemajuan dan benchmarking positif."
+        },
+        {
+            q: "Seorang rekan kerja seringkali menitipkan absen (absensi palsu) kepada Anda dengan alasan ia harus menjemput anaknya sekolah. Sikap Anda adalah...",
+            opts: [
+                {t: "Menolak dengan tegas permintaan tersebut dan menyarankan rekan Anda untuk meminta izin resmi kepada atasan jika ada urusan keluarga.", s: 5},
+                {t: "Memberikan peringatan bahwa tindakannya bisa berakibat buruk bagi karirnya jika ketahuan oleh bagian kepegawaian atau pimpinan.", s: 4},
+                {t: "Mencoba menghindar setiap kali ia ingin menitipkan absen agar Anda tidak perlu terlibat dalam kebohongannya secara langsung.", s: 3},
+                {t: "Membantunya sekali ini saja karena merasa kasihan, namun mengancam tidak akan mau membantunya lagi jika ia mengulanginya lagi.", s: 2},
+                {t: "Melakukannya demi solidaritas rekan kerja satu tim agar suasana kerja tetap harmonis dan tidak ada perselisihan antar rekan.", s: 1}
+            ], r: "Pilar Pengendalian Diri & Integritas: Disiplin pada aturan absensi dan menolak kecurangan."
+        },
+        {
+            q: "Anda ditugaskan menjadi delegasi instansi dalam sebuah pertemuan internasional. Anda merasa kemampuan bahasa asing Anda belum terlalu lancar. Tindakan Anda...",
+            opts: [
+                {t: "Segera mengikuti kursus singkat intensif dan berlatih presentasi setiap hari sebelum hari keberangkatan tiba.", s: 5},
+                {t: "Menerima tugas tersebut dan meminta izin pimpinan untuk didampingi oleh staf ahli bahasa agar komunikasi di sana tidak terhambat.", s: 4},
+                {t: "Mempelajari istilah-istilah teknis bahasa asing yang sering digunakan dalam materi pertemuan tersebut agar tetap terlihat kompeten.", s: 3},
+                {t: "Mencoba meminta pimpinan untuk menunjuk rekan lain yang lebih fasih bahasa asingnya agar citra instansi tetap terjaga dengan baik.", s: 2},
+                {t: "Berangkat dengan apa adanya dan lebih banyak mengandalkan bahasa tubuh atau alat penerjemah digital selama pertemuan berlangsung.", s: 1}
+            ], r: "Pilar Kepercayaan Diri & Pengembangan Diri: Proaktif meningkatkan kompetensi di bawah tekanan tugas."
+        },
+        {
+            q: "Instansi Anda sedang diterpa isu miring di media sosial. Keluarga dan teman-teman Anda mulai menanyakan kebenaran isu tersebut kepada Anda. Sikap Anda adalah...",
+            opts: [
+                {t: "Tetap tenang dan hanya menyampaikan informasi resmi yang telah dikeluarkan oleh bagian humas instansi Anda tanpa menambahkannya.", s: 5},
+                {t: "Membela instansi Anda secara subjektif dan mencoba meyakinkan mereka bahwa isu tersebut hanyalah fitnah dari pihak yang tidak suka.", s: 4},
+                {t: "Menyarankan mereka untuk tidak mudah percaya pada berita yang beredar dan menunggu klarifikasi resmi dari pimpinan tertinggi instansi.", s: 3},
+                {t: "Memilih untuk tidak menjawab atau mengomentari hal tersebut karena Anda merasa itu bukan wewenang Anda untuk memberikan penjelasan.", s: 2},
+                {t: "Ikut membagikan informasi internal yang Anda tahu kepada mereka secara rahasia agar mereka mendapatkan perspektif yang sebenarnya.", s: 1}
+            ], r: "Pilar Pengendalian Diri & Rahasia Jabatan: Menjaga profesionalisme di lingkungan sosial."
+        },
+        {
+            q: "Anda merasa ada salah satu rekan kerja yang sengaja menghambat pekerjaan Anda dengan cara menunda pengiriman data yang Anda butuhkan. Apa tindakan Anda?",
+            opts: [
+                {t: "Mendatangi meja kerjanya dan menanyakan kendala apa yang ia hadapi secara baik-baik agar data bisa segera dikirimkan kepada Anda.", s: 5},
+                {t: "Mengirimkan email resmi yang ditembuskan (CC) kepada atasan sebagai bentuk pengingat profesional bahwa pekerjaan Anda terhambat.", s: 4},
+                {t: "Membantu mengerjakan sebagian tugasnya jika memang ia kesulitan agar data yang Anda butuhkan bisa segera selesai ia proses.", s: 3},
+                {t: "Melaporkan perilaku rekan tersebut secara langsung kepada pimpinan agar ia diberikan teguran atau sanksi atas kelalaiannya tersebut.", s: 2},
+                {t: "Membalas perlakuannya dengan sengaja menunda pekerjaan yang ia butuhkan dari Anda di masa yang akan datang agar ia sadar.", s: 1}
+            ], r: "Pilar Prososial & Solutif: Menyelesaikan masalah komunikasi antar rekan kerja secara langsung."
+        },
+        {
+            q: "Saat hari pertama masuk kerja setelah libur panjang, tumpukan surat masuk di meja Anda sangat banyak dan semuanya berlabel 'Segera'. Tindakan Anda...",
+            opts: [
+                {t: "Memilah surat berdasarkan prioritas dampak dan tenggat waktunya, lalu mengerjakannya dengan fokus tinggi satu per satu.", s: 5},
+                {t: "Datang lebih pagi dan pulang lebih lambat agar semua tumpukan surat tersebut bisa selesai diproses dalam waktu satu hari saja.", s: 4},
+                {t: "Meminta bantuan staf administrasi untuk membantu menginput data surat-surat tersebut agar Anda bisa langsung mengambil keputusan.", s: 3},
+                {t: "Mengerjakan surat-surat tersebut mulai dari yang paling mudah terlebih dahulu agar jumlah tumpukan surat di meja cepat berkurang.", s: 2},
+                {t: "Mengeluhkan banyaknya surat tersebut kepada rekan kerja karena hal itu membuat Anda merasa sangat tertekan di hari pertama kerja.", s: 1}
+            ], r: "Pilar Penyesuaian Diri & Manajemen Kerja: Kemampuan mengelola beban kerja yang fluktuatif."
+        },
+        {
+            q: "Anda menemukan adanya kesalahan dalam laporan tahunan yang sudah dicetak dan siap dibagikan. Kesalahan itu kecil namun berpotensi merubah interpretasi data. Sikap Anda...",
+            opts: [
+                {t: "Segera melaporkan kesalahan tersebut kepada pimpinan dan mengusulkan pencetakan ulang atau pemberian lembar ralat (errata).", s: 5},
+                {t: "Mencoba memperbaiki kesalahan tersebut pada file digitalnya saja agar setidaknya data yang beredar secara daring sudah benar.", s: 4},
+                {t: "Mendiamkan hal tersebut karena merasa kesalahannya cukup kecil dan kemungkinan besar tidak akan diperhatikan oleh pembaca umum.", s: 3},
+                {t: "Menyalahkan bagian tim editor yang kurang teliti dalam melakukan pengecekan akhir sebelum laporan tersebut naik cetak.", s: 2},
+                {t: "Berharap agar pimpinan tidak menyadari kesalahan tersebut sampai laporan tersebut selesai dibagikan kepada seluruh penerima.", s: 1}
+            ], r: "Pilar Pengendalian Diri & Tanggung Jawab: Integritas pada akurasi data organisasi."
+        },
+        {
+            q: "Seorang warga yang kurang mampu datang ke kantor Anda di luar jam operasional karena ia baru saja menempuh perjalanan jauh dari desa. Sikap Anda adalah...",
+            opts: [
+                {t: "Tetap melayaninya dengan ramah karena pertimbangan kemanusiaan dan situasi mendesak, asalkan sistem masih bisa diakses.", s: 5},
+                {t: "Memberikan penjelasan dengan sopan mengenai jam operasional dan membantu mencarikan tempat istirahat atau penginapan terdekat untuknya.", s: 4},
+                {t: "Mengarahkan warga tersebut untuk datang kembali esok pagi paling awal dan menjanjikan bahwa ia akan menjadi orang pertama yang dilayani.", s: 3},
+                {t: "Meminta izin pimpinan terlebih dahulu apakah diperbolehkan melayani warga di luar jam kerja resmi demi alasan kemanusiaan tersebut.", s: 2},
+                {t: "Menolak melayani karena hal tersebut akan melanggar aturan jam kerja dan bisa menjadi preseden buruk bagi warga lainnya di kemudian hari.", s: 1}
+            ], r: "Pilar Prososial: Fleksibilitas layanan publik dalam situasi darurat kemanusiaan."
+        }
+    ];
+
+    function startTest() {
+        const name = document.getElementById('userName').value;
+        if(name.length > 2) {
+            questions = fullData.map(q => {
+                // Acak urutan opsi jawaban agar tidak terprediksi
+                return { ...q, shuffled: [...q.opts].sort(() => Math.random() - 0.5) };
+            });
+            document.getElementById('view-auth').style.display = 'none';
+            document.getElementById('view-test').style.display = 'block';
+            render(); startTimer(2700);
+        } else { alert("Masukkan nama Anda."); }
+    }
+
+    function render() {
+        const q = questions[currentIdx];
+        document.getElementById('q-label').innerText = `NOMOR ${currentIdx + 1} DARI 30`;
+        document.getElementById('q-body').innerText = q.q;
+        let html = "";
+        q.shuffled.forEach((opt, i) => {
+            const active = userSelections[currentIdx] && userSelections[currentIdx].t === opt.t ? 'active' : '';
+            html += `<div class="option ${active}" onclick="pick('${opt.t}', ${opt.s})"><div class="opt-label">${labels[i]}</div>${opt.t}</div>`;
+        });
+        document.getElementById('q-options').innerHTML = html;
+        updateNav();
+    }
+
+    function pick(t, s) {
+        userSelections[currentIdx] = {t, s};
+        render();
+        setTimeout(() => { if(currentIdx < 29) { currentIdx++; render(); window.scrollTo(0,0); } }, 350);
+    }
+
+    function updateNav() {
+        let h = "";
+        questions.forEach((_, i) => {
+            const fill = userSelections[i] ? 'filled' : '';
+            const curr = currentIdx === i ? 'current' : '';
+            h += `<div class="dot ${fill} ${curr}" onclick="currentIdx=${i};render()">${i+1}</div>`;
+        });
+        document.getElementById('nav-dots').innerHTML = h;
+    }
+
+    function startTimer(sec) {
+        const display = document.getElementById('timer');
+        const inv = setInterval(() => {
+            sec--; let m = Math.floor(sec/60), s = sec%60;
+            display.innerText = `${m}:${s < 10 ? '0' : ''}${s}`;
+            if(sec <= 0) { clearInterval(inv); finalize(); }
+        }, 1000);
+    }
+
+    function finalize() {
+        if(!confirm('Kirim jawaban sekarang?')) return;
+        document.getElementById('view-test').style.display = 'none';
+        document.getElementById('page-res').style.display = 'block';
+        let total = 0, h = "";
+        questions.forEach((q, i) => {
+            const sel = userSelections[i] || {t: "Tidak Dijawab", s: 0};
+            const best = q.opts.find(o => o.s === 5).t;
+            total += sel.s;
+            h += `<div class="pembahasan-card">
+                <strong>SOAL ${i+1}:</strong> ${q.q}<br><br>
+                <div style="color:${sel.s >= 4 ? '#059669' : '#dc2626'}; font-weight:700">Skor Anda: ${sel.s} | Pilihan: ${sel.t}</div>
+                <div class="best-ans">Kunci Skor 5: ${best}</div>
+                <p style="font-size:13px; color:#64748b; margin-top:10px"><em>${q.r}</em></p>
+            </div>`;
+        });
+        document.getElementById('final-score').innerText = total;
+        document.getElementById('res-name').innerText = document.getElementById('userName').value;
+        document.getElementById('discussion-list').innerHTML = h;
+        window.scrollTo(0,0);
+    }
+</script>
+</body>
+</html>
